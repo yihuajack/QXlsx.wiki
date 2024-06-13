@@ -58,7 +58,7 @@ Document xlsxDoc;
 // ...
 
 int sheetIndexNumber = 0;
-foreach( QString currentSheetName, xlsxDoc.sheetNames() )
+for (const QString& currentSheetName : xlsxDoc.sheetNames())
 {
 	// get current sheet 
 	AbstractSheet* currentSheet = xlsxDoc.sheet( currentSheetName );
@@ -73,7 +73,7 @@ foreach( QString currentSheetName, xlsxDoc.sheetNames() )
 	if ( NULL == wsheet )
 		continue;
 
-	QString strSheetName = wsheet->sheetName(); // sheet name
+	QString strSheetName = wsheet->sheetName();  // sheet name
 	qDebug() << strSheetName; 
 
 	QList<CellLocation> clList = wsheet->getFullCells( &maxRow, &maxCol );
