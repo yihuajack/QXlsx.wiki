@@ -76,30 +76,22 @@ foreach( QString currentSheetName, xlsxDoc.sheetNames() )
 	QString strSheetName = wsheet->sheetName(); // sheet name
 	qDebug() << strSheetName; 
 
-	QVector<CellLocation> clList = wsheet->getFullCells( &maxRow, &maxCol );
+	QList<CellLocation> clList = wsheet->getFullCells( &maxRow, &maxCol );
 
-	QVector< QVector<QString> > cellValues;
-	for (int rc = 0; rc < maxRow; rc++)
-	{
-		QVector<QString> tempValue;
-		for (int cc = 0; cc < maxCol; cc++)
-		{
-			tempValue.push_back(QString(""));
-		}
-		cellValues.push_back(tempValue);
-	}
+	QList<QList<QString>> cellValues;
+    QList<QList<QString>> cellValues(maxRow, QList<QString>(maxCol));
 
 	for ( int ic = 0; ic < clList.size(); ++ic )
 	{
-		CellLocation cl = clList.at(ic); // cell location
+		CellLocation cl = clList.at(ic);  // cell location
 
 		int row = cl.row - 1;
 		int col = cl.col - 1;
 
-		QSharedPointer<Cell> ptrCell = cl.cell; // cell pointer
+		std::shared_ptr<Cell> ptrCell = cl.cell;  // cell pointer
 
 		// value of cell
-		QVariant var = cl.cell.data()->value();
+		QVariant var = cl.cell->value();
 		QString str = var.toString();
 
 		cellValues[row][col] = str;
@@ -112,7 +104,7 @@ foreach( QString currentSheetName, xlsxDoc.sheetNames() )
 			QString strCell = cellValues[rc][cc];
 			qDebug() << "( row : " << rc 
 			         << ", col : " << cc 
-			         << ") " << strCell; // display cell value
+			         << ") " << strCell;  // display cell value
 		}
 	}
 
